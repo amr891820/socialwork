@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://www.youtube-nocookie.com https://drive.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>منصة الخدمة الاجتماعية - الفرقة الثانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--primary:#4f46e5;--primary-t:#fff;--danger:#dc2626;--ok:#16a34a;--shadow:0 4px 20px rgba(15,23,42,.07)}
+[data-theme=dark]{--bg:#0b1120;--card:#151e32;--text:#e8edf6;--muted:#94a3b8;--border:#26324a;--primary:#818cf8;--primary-t:#0b1120;--shadow:0 4px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+button,input,textarea{font-family:inherit;font-size:1rem}
+.hdr{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.logo{font-weight:800;font-size:1.05rem;flex:1;display:flex;align-items:center;gap:8px}
+.logo span.i{background:var(--primary);color:var(--primary-t);border-radius:10px;padding:2px 8px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+.btn{border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--primary);color:var(--primary-t);font-weight:700;text-decoration:none;display:inline-block;text-align:center}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.dng{background:var(--danger);color:#fff}
+.btn.sm{padding:5px 12px;font-size:.88rem;border-radius:9px}
+.btn:disabled{opacity:.6}
+label.btn{margin:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.subj{cursor:pointer;transition:.2s;border-top:5px solid var(--c)}
+.subj:hover{transform:translateY(-4px)}
+.subj .ic{font-size:2rem}
+.subj h3{margin:6px 0 0}.subj small{color:var(--muted);direction:ltr;display:block;text-align:right}
+.badge{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:0 10px;font-size:.8rem;color:var(--muted);margin-inline-end:6px}
+.badge.ok{color:var(--ok)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+input,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.login .card{width:100%;max-width:400px;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.tab{border:2px solid var(--border);background:var(--bg);color:var(--text);border-radius:14px;padding:12px 6px;cursor:pointer;font-weight:700}
+.tab.on{border-color:var(--primary);background:var(--primary);color:var(--primary-t)}
+.err{color:var(--danger);min-height:1.5em;margin:8px 0}
+.lesson{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lesson h4{margin:0 0 4px}
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.6);display:grid;place-items:center;z-index:50;padding:12px;overflow:auto}
+.modal{background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:760px;max-height:94vh;overflow:auto}
+.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:10px 0}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sum{background:var(--bg);border-radius:14px;padding:6px 16px;margin-top:10px}
+.sum h4{color:var(--primary);margin:12px 0 2px}.sum p{margin:4px 0}.sum li{margin-inline-start:20px}
+.up{font-size:.88rem;color:var(--muted);flex:1;min-width:150px}
+.hint{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+#toast{position:fixed;bottom:20px;inset-inline:0;text-align:center;z-index:99;pointer-events:none}
+#toast div{display:inline-block;background:#0f172a;color:#fff;padding:9px 18px;border-radius:99px;box-shadow:var(--shadow)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.warn{background:#fef3c7;color:#92400e;border-radius:12px;padding:8px 12px;font-size:.88rem;margin-bottom:14px}
+@media(max-width:600px){.hide-m{display:none}.wrap{padding:14px 12px 60px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* ============ الإعدادات ============
+ ضع بيانات مشروع Supabase هنا للتشغيل الحقيقي (انظر ملف README.md).
+ وهي فارغة = وضع تجريبي محلي (يحفظ في متصفحك فقط، ولا يدعم الرفع من الهاتف)
+ (في الوضع التجريبي المحلي فقط: المشرف demo-admin | الطالب demo-student | رمز الأمان demo-code) */
+const SUPABASE_URL = "https://sqvaszwpipsgbzrikvyc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_liXWruqeGkaQG1LvrjvjBA_Y4A5V74F";
+const ADMIN_EMAIL = "admin@school.app"; // نفس البريد الذي تنشئه في Supabase Auth
+/* ================================= */
+
+// المواد الافتراضية. الأسماء قابلة للتعديل من المشرف (تُحفظ في قاعدة البيانات)، والأيقونة واللون ثابتان
+const SUBJECTS_DEF=[
+ {k:'communication',ar:'الاتصال',en:'Communication',i:'💬',c:'#0ea5e9'},
+ {k:'mental',ar:'الصحة النفسية',en:'Mental Health',i:'🧠',c:'#8b5cf6'},
+ {k:'generalist',ar:'الممارسة العامة',en:'Generalist Practice',i:'🤝',c:'#10b981'},
+ {k:'school',ar:'الخدمة الاجتماعية في المجال المدرسي',en:'School Social Work',i:'🏫',c:'#f59e0b'},
+ {k:'foreign',ar:'النصوص الأجنبية',en:'Foreign Texts',i:'📖',c:'#ef4444'},
+ {k:'stats',ar:'الإحصاء',en:'Statistics',i:'📊',c:'#14b8a6'},
+ {k:'sociology',ar:'علم الاجتماع الريفي والحضري',en:'Rural and Urban Sociology',i:'🏙️',c:'#ec4899'}
+];
+let SUBJECTS=SUBJECTS_DEF.map(s=>({...s}));
+function applyNames(rows){
+ if(!Array.isArray(rows))return;
+ SUBJECTS=SUBJECTS_DEF.map(d=>{const r=rows.find(x=>x.key===d.k);return r?{...d,ar:(r.name_ar||d.ar),en:(r.name_en??d.en)}:{...d}});
+}
+// أقصى حجم للملف. الخطة المجانية في Supabase = 50. غيّره إلى 100 فقط بعد ترقية المشروع إلى Pro ورفع الحد من Storage ← Settings
+const MAX_MB=50;
+// تحويل أخطاء الرفع إلى رسائل عربية واضحة تُعرض للمشرف
+function upErr(s,m){
+ if(/mime/i.test(m))return 'الخادم ما زال يحصر أنواع الملفات. أعد تشغيل ملف schema.sql الجديد في Supabase ثم جرّب';
+ if(s===413||/exceed|too large|maximum allowed/i.test(m))return 'حجم الملف أكبر من الحد المسموح في Supabase. الخطة المجانية تسمح بـ 50 ميجا كحد أقصى للملف الواحد. ارفعه على جوجل درايف وضع الرابط، أو قلّل حجمه';
+ if(s===401||s===403||/row-level|policy|jwt|unauthor/i.test(m))return 'لا توجد صلاحية رفع. اخرج وادخل بحساب المشرف من جديد، وتأكد من تشغيل schema.sql وإنشاء حساب المشرف';
+ if(s===404||/bucket/i.test(m))return 'مخزن الملفات غير موجود. شغّل schema.sql في Supabase';
+ return m||('فشل الرفع (رمز '+s+')');
+}
+
+/* ---------- الحماية ---------- */
+try{if(window.top!==window.self)window.top.location=window.self.location}catch{document.body.innerHTML=''} // منع تضمين المنصة داخل مواقع أخرى
+// قفل مؤقت بعد المحاولات الخاطئة (يضاف إليه قفل آخر على الخادم)
+const lockLeft=()=>Math.max(0,(+localStorage.getItem('edu_lock')||0)-Date.now());
+
+/* ---------- أدوات ---------- */
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const safeUrl=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+function toast(m){const t=$('#toast');t.innerHTML=`<div>${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>t.innerHTML='',2800)}
+const storagePath=u=>{const m=String(u||'').match(/\/storage\/v1\/object\/public\/files\/([^?]+)/);return m?decodeURIComponent(m[1]):null};
+const dlUrl=u=>storagePath(u)?u+(u.includes('?')?'&':'?')+'download=':u;
+function embed(u){
+ try{const x=new URL(u),h=x.hostname.replace('www.','');let id='';
+  if(h==='youtu.be')id=x.pathname.slice(1);
+  else if(h.endsWith('youtube.com'))id=x.searchParams.get('v')||((x.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)||[])[2]||'');
+  if(id)return{t:'f',s:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)};
+  if(h==='drive.google.com'){const m=x.pathname.match(/\/file\/d\/([^/]+)/);if(m)return{t:'f',s:`https://drive.google.com/file/d/${m[1]}/preview`}}
+  if(/\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(x.pathname+x.search))return{t:'v',s:u};
+  return{t:'l',s:u}}catch{return null}
+}
+const inline=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const fmt=t=>esc(t).split('\n').map(l=>/^#\s/.test(l)?`<h4>${inline(l.slice(2))}</h4>`:/^-\s/.test(l)?`<li>${inline(l.slice(2))}</li>`:!l.trim()?'':`<p>${inline(l)}</p>`).join('');
+
+/* ---------- طبقة البيانات ---------- */
+const REMOTE=!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
+const sb=REMOTE?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const chk=r=>{if(r.error)throw new Error(r.error.message);return r.data};
+
+const LDB={
+ get(){let d={};try{d=JSON.parse(localStorage.getItem('edu_db'))||{}}catch{}
+  return{lessons:d.lessons||[],subjects:d.subjects||[],cfg:{admin:'demo-admin',student:'demo-student',sec:'demo-code',site:{title:'منصة الخدمة الاجتماعية',subtitle:'الفرقة الثانية'},...(d.cfg||{})}}},
+ set(d){localStorage.setItem('edu_db',JSON.stringify(d))}
+};
+const API=REMOTE?{
+ async loginStudent(p){return !!chk(await sb.rpc('student_login',{p_pass:p}))},
+ async loginAdmin(p){const{error}=await sb.auth.signInWithPassword({email:ADMIN_EMAIL,password:p});return !error},
+ async restoreAdmin(){const{data}=await sb.auth.getSession();return data.session?.user?.email===ADMIN_EMAIL},
+ async lessons(pass){return chk(await sb.rpc('get_lessons',{p_pass:pass||null}))},
+ async saveLesson(l){
+  const row={subject:l.subject,title:l.title,video_url:l.video_url||null,pdf_url:l.pdf_url||null,summary:l.summary||null};
+  chk(l.id?await sb.from('lessons').update(row).eq('id',l.id):await sb.from('lessons').insert(row))},
+ async delLesson(id){chk(await sb.from('lessons').delete().eq('id',id))},
+ async subjects(pass){return chk(await sb.rpc('get_subjects',{p_pass:pass||null}))},
+ async saveSubject(key,ar,en){chk(await sb.from('subjects').upsert({key,name_ar:ar,name_en:en||null,sort:Math.max(0,SUBJECTS_DEF.findIndex(s=>s.k===key))},{onConflict:'key'}))},
+ async clearSubject(key){chk(await sb.from('lessons').delete().eq('subject',key))},
+ async clearAll(){chk(await sb.from('lessons').delete().not('id','is',null))},
+ // رمز الأمان محفوظ في قاعدة البيانات ويُفحص في الخادم (للمشرف فقط)، وليس مكتوباً في كود الصفحة
+ async checkSecurity(code){return !!chk(await sb.rpc('check_security_code',{p_code:code}))},
+ async setStudentPass(p,code){chk(await sb.rpc('admin_set_student_pass',{p_code:code,p_new:p}))},
+ async setAdminPass(p){chk(await sb.auth.updateUser({password:p}))},
+ async siteInfo(){return chk(await sb.rpc('get_site_info'))},
+ async setSiteInfo(t,sub,code){chk(await sb.rpc('admin_set_site_info',{p_code:code,p_title:t,p_sub:sub}))},
+ async ping(sid){chk(await sb.rpc('ping_presence',{p_sid:sid}))},
+ async online(){return +chk(await sb.rpc('online_count'))||0},
+ async upload(file,folder,onProgress){
+  // رفع مباشر بلا أي قيود على النوع، مع شريط تقدم (مهم للملفات الكبيرة من الهاتف)
+  const ext=(file.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
+  const path=`${folder}/${uid()}${ext?'.'+ext:''}`;
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session)throw new Error('انتهت جلسة المشرف. اخرج وادخل من جديد');
+  await new Promise((ok,bad)=>{
+   const x=new XMLHttpRequest();
+   x.open('POST',`${SUPABASE_URL}/storage/v1/object/files/${path}`);
+   x.setRequestHeader('Authorization','Bearer '+session.access_token);
+   x.setRequestHeader('apikey',SUPABASE_ANON_KEY);
+   x.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+   x.setRequestHeader('Cache-Control','max-age=3600');
+   x.setRequestHeader('x-upsert','false');
+   x.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(e.loaded/e.total)};
+   x.onload=()=>{if(x.status>=200&&x.status<300)return ok();let m='';try{const j=JSON.parse(x.responseText);m=j.message||j.error||''}catch{}bad(new Error(upErr(x.status,m)))};
+   x.onerror=()=>bad(new Error('انقطع الاتصال أثناء الرفع. تأكد من الإنترنت وحاول مرة أخرى'));
+   x.send(file)});
+  return sb.storage.from('files').getPublicUrl(path).data.publicUrl},
+ async removeFile(url){const p=storagePath(url);if(p)await sb.storage.from('files').remove([p])},
+ async removeFiles(urls){const ps=urls.map(storagePath).filter(Boolean);for(let i=0;i<ps.length;i+=100)await sb.storage.from('files').remove(ps.slice(i,i+100))},
+ async logout(){await sb.auth.signOut()}
+}:{
+ async loginStudent(p){return p===LDB.get().cfg.student},
+ async loginAdmin(p){return p===LDB.get().cfg.admin},
+ async restoreAdmin(p){return p===LDB.get().cfg.admin},
+ async lessons(){return LDB.get().lessons},
+ async saveLesson(l){const d=LDB.get();if(l.id)Object.assign(d.lessons.find(x=>x.id===l.id),l);else d.lessons.push({...l,id:uid(),created_at:new Date().toISOString()});LDB.set(d)},
+ async delLesson(id){const d=LDB.get();d.lessons=d.lessons.filter(l=>l.id!==id);LDB.set(d)},
+ async subjects(){return LDB.get().subjects},
+ async saveSubject(key,ar,en){const d=LDB.get();const r=d.subjects.find(x=>x.key===key);if(r){r.name_ar=ar;r.name_en=en||null}else d.subjects.push({key,name_ar:ar,name_en:en||null});LDB.set(d)},
+ async clearSubject(key){const d=LDB.get();d.lessons=d.lessons.filter(l=>l.subject!==key);LDB.set(d)},
+ async clearAll(){const d=LDB.get();d.lessons=[];LDB.set(d)},
+ async checkSecurity(code){return code===LDB.get().cfg.sec},
+ async setStudentPass(p,code){const d=LDB.get();if(code!==d.cfg.sec)throw new Error('رمز الأمان غير صحيح');d.cfg.student=p;LDB.set(d)},
+ async setAdminPass(p){const d=LDB.get();d.cfg.admin=p;LDB.set(d);S.user.pass=p},
+ async siteInfo(){return LDB.get().cfg.site},
+ async setSiteInfo(t,sub,code){const d=LDB.get();if(code!==d.cfg.sec)throw new Error('رمز الأمان غير صحيح');d.cfg.site={title:t,subtitle:sub};LDB.set(d)},
+ async ping(){},
+ async online(){return 0},
+ async upload(){throw new Error('الرفع من الهاتف يعمل بعد ربط Supabase (انظر README.md). الآن الصق رابطاً بدلاً من ذلك.')},
+ async removeFile(){},
+ async removeFiles(){},
+ async logout(){}
+};
+
+/* ---------- الحالة ---------- */
+const S={user:null,lessons:[],view:'home',subject:null,loginRole:'student',site:{title:'منصة الخدمة الاجتماعية',subtitle:'الفرقة الثانية'},online:null};
+const applySite=()=>{document.title=S.site.title+(S.site.subtitle?' - '+S.site.subtitle:'')};
+let theme=localStorage.getItem('edu_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const applyTheme=()=>document.documentElement.dataset.theme=theme;applyTheme();
+const isAdmin=()=>S.user?.role==='admin';
+
+/* ---------- الواجهات ---------- */
+function render(){
+ const app=$('#app');
+ if(!S.user){app.innerHTML=loginView();return}
+ const body=S.view==='subject'?subjectView():homeView();
+ app.innerHTML=`<div class="hdr"><div class="logo"><span class="i">🎓</span><span class="hide-m">${esc(S.site.title)}</span></div>
+  <span class="badge ${isAdmin()?'ok':''} hide-m">${isAdmin()?'👨‍🏫 مشرف':'🎓 طالب'}</span>
+  ${isAdmin()?`<button class="btn sec sm" data-act="settings">🔒 إعدادات الأمان</button>`:''}
+  <button class="btn sec sm" data-act="theme">${theme==='dark'?'☀️':'🌙'}</button>
+  <button class="btn sec sm" data-act="logout">خروج</button></div>
+  <div class="wrap">${!REMOTE&&isAdmin()?'<div class="warn">⚠️ وضع تجريبي محلي: البيانات تُحفظ في هذا المتصفح فقط، والرفع من الهاتف غير متاح. اتبع ملف README.md للربط.</div>':''}${body}</div>`;
+}
+function loginView(){const a=S.loginRole==='admin';return `<div class="login"><div class="card">
+ <div style="font-size:3rem">🎓</div><h2 style="margin:4px 0">${esc(S.site.title)}</h2>
+ <p style="color:var(--muted);margin-top:0">${esc(S.site.subtitle)}</p>
+ <div class="tabs"><button class="tab ${a?'':'on'}" data-act="role" data-r="student">🎓 الطالب</button><button class="tab ${a?'on':''}" data-act="role" data-r="admin">👨‍🏫 المشرف</button></div>
+ <form id="lf"><input id="code" type="password" placeholder="${a?'كلمة سر المشرف':'كلمة سر الطالب'}" autocomplete="off" style="text-align:center;direction:ltr" required>
+ <div class="err" id="err"></div><button class="btn" style="width:100%" id="lb">دخول</button></form>
+ <div style="margin-top:14px"><button type="button" class="btn sec sm" data-act="theme">${theme==='dark'?'☀️ نهاري':'🌙 ليلي'}</button></div></div></div>`}
+function homeView(){
+ return `${isAdmin()?`<div class="card" style="margin-bottom:14px"><span class="badge ok">🟢 الطلاب المتصلون الآن: <b id="onl">${S.online??'…'}</b></span></div>`:''}<h2>المواد الدراسية</h2><div class="grid">${SUBJECTS.map(s=>{
+  const n=S.lessons.filter(l=>l.subject===s.k).length;
+  return `<div class="card subj" style="--c:${s.c}" data-act="open" data-k="${s.k}"><div class="ic">${s.i}</div><h3>${esc(s.ar)}</h3><small>${esc(s.en)}</small><div style="margin-top:10px"><span class="badge">${n} درس</span>${isAdmin()?`<button class="btn sec sm" data-act="rename" data-k="${s.k}">✏️ الاسم</button>`:''}</div></div>`}).join('')}</div>`}
+function subjectView(){
+ const s=SUBJECTS.find(x=>x.k===S.subject),ls=S.lessons.filter(l=>l.subject===s.k).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+ return `<div class="row" style="margin-bottom:14px"><button class="btn sec sm" data-act="home">→ رجوع</button><h2 style="margin:0" class="sp">${s.i} ${esc(s.ar)}</h2>
+  ${isAdmin()?'<button class="btn" data-act="add">➕ إضافة محتوى جديد</button>':''}</div>
+  ${isAdmin()?`<div class="row" style="margin-bottom:14px"><button class="btn sec sm" data-act="rename" data-k="${s.k}">✏️ تعديل اسم المادة</button>${ls.length?`<button class="btn dng sm" data-act="clearsubj" data-k="${s.k}">🗑️ مسح كل محتوى المادة (${ls.length})</button>`:''}</div>`:''}
+  ${ls.length?ls.map(l=>`<div class="card lesson"><div class="sp"><h4>${esc(l.title)}</h4>
+   ${l.video_url?'<span class="badge">🎬 فيديو</span>':''}${l.summary?'<span class="badge">📝 ملخص</span>':''}${l.pdf_url?'<span class="badge">📄 ملف</span>':''}</div>
+   <button class="btn sm" data-act="view" data-id="${l.id}">فتح</button>
+   ${isAdmin()?`<button class="btn sec sm" data-act="edit" data-id="${l.id}">✏️ تعديل</button><button class="btn dng sm" data-act="del" data-id="${l.id}">🗑️ حذف</button>`:''}</div>`).join(''):'<div class="empty">لا يوجد محتوى في هذه المادة بعد.</div>'}`}
+function modal(h){closeModal();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="modal">${h}</div>`;d.addEventListener('mousedown',e=>{if(e.target===d&&!S.uploading)closeModal()});document.body.appendChild(d)}
+function closeModal(){S.secCode=null;$('#ov')?.remove()}
+// بوابة إعدادات الأمان: لا تُفتح إلا برمز الأمان
+function gateModal(){
+ modal(`<div class="row"><h3 class="sp" style="margin:0">🔒 إعدادات الأمان</h3><button class="btn sec sm" data-act="close">✕</button></div>
+  <form id="gf"><p class="hint">اكتب رمز الأمان للدخول.</p>
+  <input id="gcode" type="password" dir="ltr" autocomplete="off" required style="text-align:center;margin-top:8px">
+  <div class="err" id="gerr"></div>
+  <button class="btn" style="width:100%" id="gb">دخول</button></form>`);
+ setTimeout(()=>$('#gcode')?.focus(),50)}
+function lessonModal(l){
+ const e=l.video_url?embed(l.video_url):null,pu=safeUrl(l.pdf_url),vu=safeUrl(l.video_url);
+ let v='';
+ if(e&&e.t==='f')v=`<div class="vid"><iframe src="${esc(e.s)}" allowfullscreen allow="encrypted-media;picture-in-picture" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" referrerpolicy="no-referrer" loading="lazy"></iframe></div>`;
+ else if(e&&e.t==='v')v=`<div class="vid"><video src="${esc(e.s)}" controls playsinline preload="metadata"></video></div><p><a class="btn sec sm" href="${esc(dlUrl(vu))}" target="_blank" rel="noopener">📥 تحميل الفيديو</a></p>`;
+ else if(e&&vu)v=`<p><a class="btn sm" target="_blank" rel="noopener" href="${esc(vu)}">🎬 فتح الفيديو</a></p>`;
+ modal(`<div class="row"><h3 class="sp" style="margin:0">${esc(l.title)}</h3><button class="btn sec sm" data-act="close">✕</button></div>${v}
+  ${l.summary?`<div class="sum">${fmt(l.summary)}</div>`:''}
+  ${pu?`<p class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(dlUrl(pu))}">📥 تحميل الملف</a><a class="btn sec" target="_blank" rel="noopener" href="${esc(pu)}">👁️ فتح</a></p>`:''}`)}
+function formModal(l={}){
+ modal(`<h3 style="margin-top:0">${l.id?'تعديل الدرس':'إضافة محتوى جديد'}</h3><form id="lf2"><input type="hidden" id="lid" value="${esc(l.id||'')}">
+  <label>عنوان الدرس / المحاضرة</label><input id="lt" required value="${esc(l.title||'')}">
+  <label>الفيديو</label><input id="lv" dir="ltr" placeholder="رابط يوتيوب أو درايف، أو ارفع من الهاتف" value="${esc(l.video_url||'')}">
+  <div class="row" style="margin-top:6px"><label class="btn sec sm" for="fvid">📱 رفع فيديو من الهاتف</label><span class="up" id="upv"></span></div>
+  <input type="file" id="fvid" hidden>
+  <label>ملف (PDF / مستند / صورة)</label><input id="lp" dir="ltr" placeholder="رابط الملف، أو ارفع من الهاتف" value="${esc(l.pdf_url||'')}">
+  <div class="row" style="margin-top:6px"><label class="btn sec sm" for="ffile">📱 رفع ملف من الهاتف</label><span class="up" id="upf"></span></div>
+  <input type="file" id="ffile" hidden>
+  <p class="hint">الرفع المباشر من الهاتف لأي نوع ملف حتى ${MAX_MB} ميجا. فيديوهات الهاتف غالباً أكبر من ذلك: ارفعها من تطبيق يوتيوب (غير مدرج) أو درايف والصق الرابط هنا. وأثناء الرفع أبقِ الشاشة مفتوحة.</p>
+  <label>ملخص نصي (اختياري)</label><textarea id="ls" rows="8" placeholder="# عنوان فرعي&#10;- نقطة&#10;**نص غامق**">${esc(l.summary||'')}</textarea>
+  <div class="row" style="margin-top:14px"><button class="btn" id="sv">حفظ</button><button type="button" class="btn sec" data-act="close">إلغاء</button></div></form>`)}
+function settingsModal(){
+ modal(`<div class="row"><h3 class="sp" style="margin:0">🔒 إعدادات الأمان</h3><button class="btn sec sm" data-act="close">✕</button></div>
+  <label style="margin-top:0">اسم المنصة</label><input id="stt" maxlength="80" value="${esc(S.site.title)}">
+  <label>النص تحت الاسم (مثل: الفرقة الثانية)</label><input id="sts" maxlength="80" value="${esc(S.site.subtitle)}">
+  <button class="btn sm" data-act="savesite" style="margin-top:8px">حفظ الاسم</button>
+  <hr style="border:0;border-top:1px solid var(--border);margin:24px 0 14px">
+  <label style="margin-top:0">كلمة سر الطالب الجديدة</label><input id="np1" dir="ltr" placeholder="كلمة سر جديدة">
+  <p class="hint">عند تغييرها يُطرد الطلاب الحاليون خلال دقيقة ويحتاجون الكلمة الجديدة.</p>
+  <button class="btn sm" data-act="savestu" style="margin-top:8px">حفظ كلمة سر الطالب</button>
+  <label style="margin-top:22px">كلمة سر المشرف الجديدة</label><input id="np2" dir="ltr" placeholder="كلمة سر جديدة (6 أحرف على الأقل)">
+  <button class="btn sm" data-act="saveadm" style="margin-top:8px">حفظ كلمة سر المشرف</button>
+  <hr style="border:0;border-top:1px solid var(--border);margin:24px 0 14px">
+  <label style="margin-top:0">🔄 بدء ترم جديد</label>
+  <p class="hint">يحذف كل الدروس وملفاتها المرفوعة من كل المواد دفعة واحدة. أسماء المواد وكلمات السر تبقى كما هي. لتغيير اسم مادة افتح المادة واضغط "تعديل اسم المادة".</p>
+  <button class="btn dng sm" data-act="newterm" style="margin-top:8px">🗑️ مسح كل المحتوى وبدء ترم جديد</button>`)}
+function renameModal(k){
+ const s=SUBJECTS.find(x=>x.k===k);if(!s)return;
+ modal(`<div class="row"><h3 class="sp" style="margin:0">✏️ تعديل اسم المادة</h3><button class="btn sec sm" data-act="close">✕</button></div>
+  <form id="rf"><input type="hidden" id="rk" value="${esc(k)}">
+  <label>الاسم بالعربية</label><input id="rar" required maxlength="80" value="${esc(s.ar)}">
+  <label>الاسم بالإنجليزية (اختياري)</label><input id="ren" dir="ltr" maxlength="80" value="${esc(s.en)}">
+  <p class="hint">الدروس الموجودة تبقى في المادة بعد تغيير الاسم. لو تريد حذفها استخدم "مسح كل محتوى المادة".</p>
+  <div class="row" style="margin-top:14px"><button class="btn">حفظ الاسم</button><button type="button" class="btn sec" data-act="close">إلغاء</button></div></form>`)}
+
+/* ---------- الأحداث ---------- */
+async function refresh(){
+ S.lessons=await API.lessons(S.user.pass)||[];
+ // أسماء المواد: لو لم يُشغَّل schema.sql الجديد بعد تبقى الأسماء الافتراضية ولا يتعطل شيء
+ try{applyNames(await API.subjects(S.user.pass))}catch{}
+}
+// حذف دروس مع ملفاتها المرفوعة (مادة واحدة أو الكل)
+async function wipe(key){
+ const ls=S.lessons.filter(l=>!key||l.subject===key);
+ const urls=ls.flatMap(l=>[l.video_url,l.pdf_url]).filter(Boolean);
+ await(key?API.clearSubject(key):API.clearAll());
+ API.removeFiles(urls).catch(()=>{});
+ return ls.length}
+async function logout(msg){await API.logout().catch(()=>{});localStorage.removeItem('edu_sess');S.user=null;S.view='home';closeModal();render();if(msg)$('#err').textContent=msg}
+async function run(fn){try{await fn()}catch(e){toast('خطأ: '+e.message)}}
+
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='lf')run(async()=>{
+  const p=$('#code').value.trim(),b=$('#lb'),role=S.loginRole;
+  const left=lockLeft();
+  if(left>0){$('#err').textContent=`محاولات خاطئة كثيرة. حاول بعد ${Math.ceil(left/60000)} دقيقة`;return}
+  b.disabled=true;
+  try{
+   const ok=role==='admin'?await API.loginAdmin(p):await API.loginStudent(p);
+   if(!ok){
+    const n=(+localStorage.getItem('edu_fails')||0)+1;localStorage.setItem('edu_fails',n);
+    if(n>=5){localStorage.setItem('edu_lock',Date.now()+5*60000*Math.min(n-4,6));$('#err').textContent='محاولات خاطئة كثيرة، تم إيقاف الدخول مؤقتاً'}
+    else $('#err').textContent=`كلمة السر غير صحيحة (متبقي ${5-n} محاولات)`;
+    b.disabled=false;return}
+   localStorage.removeItem('edu_fails');
+   S.user={role,name:role==='admin'?'المشرف':'طالب',pass:p};
+   localStorage.setItem('edu_sess',JSON.stringify(role==='admin'&&REMOTE?{role}:{role,pass:p}));
+   await refresh();S.view='home';render();updOnline()}
+  catch(x){b.disabled=false;$('#err').textContent=(x.message.includes('محاولات')?'':'تعذر الاتصال: ')+x.message}});
+ else if(e.target.id==='gf')run(async()=>{
+  if(!isAdmin())return;
+  const code=$('#gcode').value.trim(),b=$('#gb');b.disabled=true;
+  try{
+   if(!(await API.checkSecurity(code))){$('#gerr').textContent='رمز الأمان غير صحيح';$('#gcode').value='';b.disabled=false;return}
+   settingsModal();S.secCode=code}   // يُحفظ في الذاكرة فقط ويُمسح عند إغلاق النافذة
+  catch(x){b.disabled=false;$('#gerr').textContent='خطأ: '+x.message}});
+ else if(e.target.id==='rf')run(async()=>{
+  const k=$('#rk').value,ar=$('#rar').value.trim(),en=$('#ren').value.trim();
+  if(!ar)return toast('اكتب اسم المادة');
+  await API.saveSubject(k,ar,en);closeModal();await refresh();render();toast('تم تغيير اسم المادة ✅')});
+ else if(e.target.id==='lf2')run(async()=>{
+  if(S.uploading)return toast('انتظر انتهاء الرفع');
+  const v=$('#lv').value.trim(),p=$('#lp').value.trim();
+  if(v&&!safeUrl(v))return toast('رابط الفيديو غير صالح');
+  if(p&&!safeUrl(p))return toast('رابط الملف غير صالح');
+  const id=$('#lid').value||null,old=id?S.lessons.find(l=>l.id===id):null;
+  await API.saveLesson({id,subject:S.subject,title:$('#lt').value.trim(),video_url:v,pdf_url:p,summary:$('#ls').value});
+  if(old){if(old.video_url&&old.video_url!==v)API.removeFile(old.video_url).catch(()=>{});if(old.pdf_url&&old.pdf_url!==p)API.removeFile(old.pdf_url).catch(()=>{})}
+  closeModal();await refresh();render();toast('تم الحفظ ✅')});
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.id!=='fvid'&&t.id!=='ffile')return;
+ const f=t.files[0];if(!f)return;
+ const isV=t.id==='fvid',sel=isV?'#upv':'#upf';
+ // رسالة الحالة تبقى ظاهرة بجانب الزر (الأخطاء لا تختفي مثل الإشعار المؤقت)
+ const say=(m,bad)=>{const s=$(sel);if(s){s.textContent=m;s.style.color=bad?'var(--danger)':''}};
+ (async()=>{
+  if(f.size>MAX_MB*1024*1024){t.value='';say(`❌ حجم الملف ${Math.round(f.size/1048576)} ميجا، أكبر من الحد (${MAX_MB} ميجا). استخدم رابط درايف أو يوتيوب`,1);return}
+  say('⏳ جاري الرفع 0%');const sv0=$('#sv');if(sv0)sv0.disabled=true;S.uploading=true;
+  let wl=null;try{wl=await navigator.wakeLock?.request('screen')}catch{} // يمنع انطفاء شاشة الهاتف أثناء الرفع
+  try{
+   const url=await API.upload(f,isV?'videos':'files',p=>say('⏳ جاري الرفع '+Math.round(p*100)+'% — لا تغلق الصفحة'));
+   const inp=$(isV?'#lv':'#lp');if(inp)inp.value=url;
+   say('✅ تم الرفع: '+f.name);toast('تم الرفع، اضغط حفظ')}
+  catch(x){say('❌ '+x.message,1);toast('فشل الرفع، اقرأ السبب بجانب الزر')}
+  finally{try{wl?.release()}catch{}S.uploading=false;const sv=$('#sv');if(sv)sv.disabled=false;t.value=''}
+ })()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ const L=()=>S.lessons.find(l=>l.id===id);
+ if(a==='theme'){theme=theme==='dark'?'light':'dark';localStorage.setItem('edu_theme',theme);applyTheme();render()}
+ else if(a==='role'){S.loginRole=b.dataset.r;render()}
+ else if(a==='logout')logout();
+ else if(a==='home'){S.view='home';render()}
+ else if(a==='open'){S.subject=b.dataset.k;S.view='subject';render();scrollTo(0,0)}
+ else if(a==='view')lessonModal(L());
+ else if(a==='add')formModal();
+ else if(a==='edit')formModal(L());
+ else if(a==='close'){if(!S.uploading)closeModal()}
+ else if(a==='settings'){if(isAdmin())gateModal()}
+ else if(a==='rename')renameModal(b.dataset.k);
+ else if(a==='clearsubj'){const k=b.dataset.k,s=SUBJECTS.find(x=>x.k===k),n=S.lessons.filter(l=>l.subject===k).length;
+  if(confirm(`حذف كل دروس مادة "${s.ar}" (${n} درس) وملفاتها نهائياً؟ لا يمكن التراجع.`))run(async()=>{await wipe(k);await refresh();render();toast('تم مسح محتوى المادة')})}
+ else if(a==='newterm'){const n=S.lessons.length;
+  if(!n)return toast('لا يوجد محتوى لحذفه');
+  if(confirm(`سيتم حذف كل الدروس (${n} درس) وملفاتها من كل المواد نهائياً. هل أنت متأكد؟`)&&confirm('تأكيد أخير: لا يمكن التراجع عن الحذف. متابعة؟'))
+   run(async()=>{await wipe(null);closeModal();await refresh();render();toast('تم مسح كل المحتوى. ترم جديد سعيد 🎓')})}
+ else if(a==='savesite')run(async()=>{if(!isAdmin()||!S.secCode)return toast('أعد الدخول لإعدادات الأمان');const t=$('#stt').value.trim(),u=$('#sts').value.trim();if(!t)return toast('اكتب اسم المنصة');await API.setSiteInfo(t,u,S.secCode);S.site={title:t,subtitle:u};applySite();closeModal();render();toast('تم تغيير اسم المنصة ✅')});
+ else if(a==='savestu')run(async()=>{if(!isAdmin()||!S.secCode)return toast('أعد الدخول لإعدادات الأمان');const p=$('#np1').value.trim();if(p.length<3)return toast('كلمة السر قصيرة');await API.setStudentPass(p,S.secCode);closeModal();toast('تم تغيير كلمة سر الطالب ✅')});
+ else if(a==='saveadm')run(async()=>{if(!isAdmin()||!S.secCode)return toast('أعد الدخول لإعدادات الأمان');const p=$('#np2').value.trim();if(p.length<6)return toast('6 أحرف على الأقل');await API.setAdminPass(p);closeModal();toast('تم تغيير كلمة سر المشرف ✅')});
+ else if(a==='del'){if(confirm('حذف هذا الدرس وملفاته نهائياً؟'))run(async()=>{const l=L();await API.delLesson(id);if(l){if(l.video_url)API.removeFile(l.video_url).catch(()=>{});if(l.pdf_url)API.removeFile(l.pdf_url).catch(()=>{})}await refresh();render();toast('تم الحذف')})}
+});
+
+async function updOnline(){if(!isAdmin()||document.visibilityState!=='visible')return;try{S.online=await API.online();const el=$('#onl');if(el)el.textContent=S.online}catch{}}
+/* ---------- بدء التشغيل + طرد الطلاب عند تغيير كلمة السر ---------- */
+(async()=>{
+ try{const s=JSON.parse(localStorage.getItem('edu_sess')||'null');
+  if(s?.role==='student'&&await API.loginStudent(s.pass))S.user={role:'student',name:'طالب',pass:s.pass};
+  else if(s?.role==='admin'&&await API.restoreAdmin(s.pass))S.user={role:'admin',name:'المشرف',pass:s.pass};
+  if(S.user)await refresh()}catch{S.user=null}
+ try{const si=await API.siteInfo();if(si&&si.title)S.site={title:si.title,subtitle:si.subtitle||''}}catch{}
+ applySite();render();
+ // عدّاد المتصلين: كل صفحة مفتوحة وظاهرة ترسل نبضة كل 45 ثانية، والمشرف يقرأ العدد كل 30 ثانية
+ const sid=uid();
+ const beat=()=>{if(document.visibilityState==='visible')API.ping(sid).catch(()=>{})};
+ beat();setInterval(beat,45000);document.addEventListener('visibilitychange',beat);
+ updOnline();setInterval(updOnline,30000);
+ setInterval(async()=>{
+  if(S.user?.role!=='student')return;
+  try{if(!await API.loginStudent(S.user.pass))return logout('تم تغيير كلمة السر. ادخل بالكلمة الجديدة.');
+   await refresh();if(!$('#ov'))render()}catch{}
+ },60000);
+})();
+</script>
+</body>
+</html>
